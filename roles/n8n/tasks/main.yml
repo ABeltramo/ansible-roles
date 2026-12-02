@@ -1,6 +1,6 @@
 - community.docker.docker_container:
     name: n8n
-    image: n8nio/n8n:latest
+    image: "{{ n8n_image | default('n8nio/n8n:latest') }}"
     pull: true
     state: started
     recreate: yes

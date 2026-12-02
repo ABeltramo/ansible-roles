@@ -9,8 +9,8 @@
     volumes:
       - "{{ DOCKER.host_path }}/bitwarden:/data/"
     env:
-      ADMIN_TOKEN: "{{ admin_token | default(omit) }}"
-      YUBICO_CLIENT_ID: "{{ yubico_client_id | default(omit) }}"
-      YUBICO_SECRET_KEY: "{{ yubico_secret_key | default(omit) }}"
+      ADMIN_TOKEN: "{{ admin_token | default('') | string }}"
+      YUBICO_CLIENT_ID: "{{ yubico_client_id | default('') | string }}"
+      YUBICO_SECRET_KEY: "{{ yubico_secret_key | default('') | string }}"
     networks:
       - name: "{{ DOCKER.net.traefik }}"
