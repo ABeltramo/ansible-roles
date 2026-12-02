@@ -12,6 +12,8 @@
     pull: true
     recreate: yes
     restart_policy: always
+    # Hard memory ceiling; 0 = unlimited.
+    memory: "{{ omada_mem_limit | default('0') }}"
     ulimits: ["nofile:4096:8192"]
     volumes:
         - "{{ DOCKER.host_path }}/omada/:/opt/tplink/EAPController/data"
@@ -36,5 +38,9 @@
       WEB_CONFIG_OVERRIDE: "false"
       SHOW_SERVER_LOGS: "true"
       SHOW_MONGODB_LOGS: "false"
+      # JVM heap tuning (mbentley image replaces the hardcoded -Xmx/-Xms).
+      # Empty = keep the image default (1024m).
+      JAVA_MAX_HEAP_SIZE: "{{ omada_java_max_heap | default('') }}"
+      JAVA_MIN_HEAP_SIZE: "{{ omada_java_min_heap | default('') }}"
       SSL_CERT_NAME: tls.crt
       SSL_KEY_NAME: tls.key
