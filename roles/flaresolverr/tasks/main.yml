@@ -4,6 +4,11 @@
     pull: true
     state: started
     restart_policy: always
+    # FlareSolverr creates+destroys a Chrome profile in /tmp on every request
+    # (~100/day here). Without this, all that churn writes to the overlay fs
+    # on disk (~7 GB/day). Keep profiles in RAM instead.
+    tmpfs:
+      - /tmp:size=512m,mode=1777
     env:
       TZ: "Europe/London"
     networks:
